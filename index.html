@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>與脈 — 山守人，人守山｜臺灣五大山脈神話敘事與龍鱗裝專題</title>
+  <meta name="description" content="《與脈》以臺灣五大山脈為核心，結合東方神話插畫、傳統龍鱗裝卷軸與山林生態保育理念，傳達「山守人，人守山」的共生精神。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@400;600;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- 無障礙快速跳轉 -->
+  <a href="#app-main" class="skip-link">跳至主要內容</a>
+
+  <!-- 宣紙紋理濾鏡 -->
+  <svg class="svg-defs" aria-hidden="true">
+    <filter id="paper-grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" stitchTiles="stitch" />
+      <feColorMatrix type="saturate" values="0" />
+      <feComponentTransfer>
+        <feFuncA type="linear" slope="0.032" />
+      </feComponentTransfer>
+    </filter>
+  </svg>
+  <div class="paper-overlay" aria-hidden="true"></div>
+
+  <!-- 頂部固定導覽列 -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a href="#story" class="brand" data-nav="story" aria-label="與脈 回到故事頁">
+        <img class="brand-logo" src="logo/logo.webp" alt="與脈 MOUNTAIN" />
+      </a>
+
+      <nav class="main-nav" aria-label="主導覽列">
+        <button class="nav-btn is-active" type="button" data-nav="story" aria-current="page">
+          <span class="nav-num" aria-hidden="true">壹</span>
+          <span class="nav-label">故事</span>
+        </button>
+        <button class="nav-btn" type="button" data-nav="characters">
+          <span class="nav-num" aria-hidden="true">貳</span>
+          <span class="nav-label">角色介紹</span>
+        </button>
+        <button class="nav-btn" type="button" data-nav="works">
+          <span class="nav-num" aria-hidden="true">參</span>
+          <span class="nav-label">作品展示</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 故事頁沉浸式全螢幕時右上角浮動選單按鈕（點擊喚出／收合頁首導覽列） -->
+  <button
+    type="button"
+    class="story-menu-trigger"
+    id="btn-story-menu"
+    aria-controls="site-header"
+    aria-expanded="false"
+    aria-label="開啟頁首導覽選單"
+  >
+    <span class="story-menu-icon" aria-hidden="true">
+      <span></span>
+      <span></span>
+      <span></span>
+    </span>
+    <span class="story-menu-text" id="story-menu-text">選單</span>
+  </button>
+
+  <main id="app-main" tabindex="-1">
+    <!-- ==================== 頁面一：故事（預設首頁） ==================== -->
+    <section id="page-story" class="page-view is-active" aria-labelledby="story-hero-title">
+      <!-- 編輯式不對稱卷首 -->
+      <div class="story-hero" id="story-hero">
+        <div class="hero-mountains" aria-hidden="true">
+          <svg class="mtn-layer mtn-far" data-parallax="0.1" viewBox="0 0 1440 460" preserveAspectRatio="none">
+            <path d="M0,460 L0,290 Q180,140 370,230 T760,155 T1140,210 T1440,120 L1440,460 Z" fill="rgba(62,125,122,0.16)" />
+          </svg>
+          <svg class="mtn-layer mtn-mid" data-parallax="0.2" viewBox="0 0 1440 460" preserveAspectRatio="none">
+            <path d="M0,460 L0,330 Q230,200 460,285 T900,195 T1260,275 L1440,220 L1440,460 Z" fill="rgba(43,75,72,0.26)" />
+          </svg>
+          <svg class="mtn-layer mtn-near" data-parallax="0.3" viewBox="0 0 1440 460" preserveAspectRatio="none">
+            <path d="M0,460 L0,365 Q240,275 510,340 T1020,285 T1440,335 L1440,460 Z" fill="#2B4B48" />
+          </svg>
+          <div class="hero-mist"></div>
+        </div>
+
+        <div class="hero-editorial container">
+          <div class="hero-copy-col">
+            <p class="eyebrow">龍鱗裝奇幻敘事・臺灣五大山脈專題</p>
+            <h2 class="hero-kicker">當山脈的傷痕化作記憶，<br />人與自然重新立下守護契約。</h2>
+            <p class="hero-lead">
+              臺灣五大山脈形塑島嶼地貌、涵養水源並抵禦無數風雨；然而極端氣候與板塊震動，正讓山林佈滿裂痕。
+              跟隨一位誤入深山岩洞的獵人，展開十二頁龍鱗畫卷，走進百年地質記憶與生態修復的共生旅程。
+            </p>
+            <div class="hero-actions">
+              <button class="btn-primary" type="button" id="btn-start-scroll">
+                <span>展開十二頁畫卷</span>
+                <svg class="icon-inline" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M10 4v12m0 0l-4.5-4.5M10 16l4.5-4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+              <button class="btn-ghost" type="button" data-nav="characters">認識五脈守護神</button>
+            </div>
+            <div class="hero-metrics" aria-label="故事卷軸概要">
+              <div>
+                <span class="metric-num">12</span>
+                <span class="metric-label">龍鱗分鏡頁</span>
+              </div>
+              <div>
+                <span class="metric-num">05</span>
+                <span class="metric-label">山脈守護神</span>
+              </div>
+              <div>
+                <span class="metric-num">04</span>
+                <span class="metric-label">敘事篇章</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-calligraphy-col">
+            <div class="calligraphy-frame">
+              <p class="hero-vertical-poem">「與」為連結共存，「脈」為山河脈動。</p>
+              <h1 id="story-hero-title" class="hero-title">與脈</h1>
+              <div class="seal-badge">山守人・人守山</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 龍鱗篇章導覽列 -->
+      <div class="act-sticky-bar" id="act-sticky-bar">
+        <div class="container act-bar-inner" id="act-nav-list" role="navigation" aria-label="故事篇章跳轉">
+          <!-- 由 app.js 動態填入四幕跳轉按鈕 -->
+        </div>
+      </div>
+
+      <!-- 第一幕 → 撥開迷霧穿越 → 第二幕：一鏡到底互動視差長卷 -->
+      <section class="scene-track story-act-band" id="act-1" data-act-mood="scrolly" aria-label="第一幕至第二幕互動視差長卷">
+        <!-- 第二幕錨點（供頂部篇章導覽精準跳轉至撥霧後的第二幕） -->
+        <div id="act-2-entry" class="scrolly-anchor" aria-hidden="true"></div>
+
+        <div class="sticky-camera">
+          <!-- ========== 第一幕圖層群組（scene/scene-1/layer1_ocean_bg.png ＋ 高畫質自動飄動雲海） ========== -->
+          <div class="scene-group scene-1-group" id="scene-1-group">
+            <img src="scene/scene-1/layer1_ocean_bg.png?v=2" alt="遠古時代太平洋與板塊隆起的臺灣島嶼及五大山脈" class="parallax-layer s1-ocean" />
+
+            <!-- 常駐自動左右飄動高畫質自然雲朵群組（僅使用 4 款自然水彩雲，依海面空間自然錯落放大分佈） -->
+            <img src="scene/scene-1/clouds-hd/cloud_natural_large_1.png" alt="" class="s1-drift-cloud s1-ambient-1" aria-hidden="true" />
+            <img src="scene/scene-1/clouds-hd/cloud_natural_large_4.png" alt="" class="s1-drift-cloud s1-ambient-2" aria-hidden="true" />
+            <img src="scene/scene-1/clouds-hd/cloud_natural_large_3.png" alt="" class="s1-drift-cloud s1-ambient-3" aria-hidden="true" />
+            <img src="scene/scene-1/clouds-hd/cloud_natural_large_2.png" alt="" class="s1-drift-cloud s1-ambient-4" aria-hidden="true" />
+            <img src="scene/scene-1/clouds-hd/cloud_natural_large_2.png" alt="" class="s1-drift-cloud s1-ambient-5" aria-hidden="true" />
+            <img src="scene/scene-1/clouds-hd/cloud_natural_large_4.png" alt="" class="s1-drift-cloud s1-ambient-6" aria-hidden="true" />
+            <img src="scene/scene-1/clouds-hd/cloud_natural_large_1.png" alt="" class="s1-drift-cloud s1-ambient-7" aria-hidden="true" />
+            <img src="scene/scene-1/clouds-hd/cloud_natural_large_3.png" alt="" class="s1-drift-cloud s1-ambient-8" aria-hidden="true" />
+
+            <canvas id="spirit-particles" aria-hidden="true"></canvas>
+          </div>
+
+          <!-- ========== 第二幕圖層群組（scene/scene-2/web_scene_scene2.png ＋ 雷暴全屏閃光層） ========== -->
+          <div class="scene-group scene-2-group" id="scene-2-group">
+            <img src="scene/scene-2/web_scene_scene2.png" alt="第二幕雷雨護民：山脈巨靈張開雙臂抵禦雷暴守護村落" class="parallax-layer s2-main" decoding="async" />
+            <div class="s2-lightning-flash" id="s2-lightning-flash" aria-hidden="true"></div>
+            <div class="s2-lightning-surge" id="s2-lightning-surge" aria-hidden="true"></div>
+          </div>
+
+          <!-- ========== 共用三層手繪雲海層（開場撥開 → 俯衝時向內收攏包覆 → 再次撥開進入第二幕） ========== -->
+          <div class="s1-opening-clouds" id="s1-opening-clouds" aria-hidden="true">
+            <div class="s1-cloud-seal"></div>
+          </div>
+
+          <!-- ========== 穿雲迷霧粒子層（於雲朵收攏穿越時點綴金砂水霧） ========== -->
+          <div class="mist-portal-layer" id="mist-portal" aria-hidden="true">
+            <canvas id="mist-particles"></canvas>
+          </div>
+
+          <!-- ========== 隨滾動浮現的兩幕敘事文字 ========== -->
+          <div class="scrolly-text-container">
+            <div class="scrolly-text-block" id="act1-text1">
+              <span class="scrolly-eyebrow">壹・太古隆起｜龍鱗裝 第 01 / 12 頁</span>
+              <h2>蒼海隆脊・五脈初生</h2>
+              <p>太平洋上，<br />一座名為福爾摩沙的島嶼在板塊碰撞中緩緩隆起，<br />五大山脈也隨之誕生，化作守護這片土地的巨靈。</p>
+              <span class="scrolly-science-pill">板塊運動・歐亞板塊與菲律賓海板塊碰撞隆起</span>
+            </div>
+
+            <div class="scrolly-text-block scrolly-text-right" id="act2-text1">
+              <span class="scrolly-eyebrow">貳・百年護土｜龍鱗裝 第 02 / 12 頁</span>
+              <h2>百年抵禦・默守山河</h2>
+              <p>數百年來，強震、颱風與豪雨一次次來襲。<br />五大山脈在人們看不見的地方默默抵擋，<br />護住山下的安穩，卻也在身上留下道道傷痕。</p>
+              <span class="scrolly-science-pill">地形屏障・五大山脈長年阻擋颱風豪雨，卻承受地震與崩塌侵蝕</span>
+            </div>
+          </div>
+
+          <div class="scrolly-scroll-cue" id="act1-scroll-cue" aria-hidden="true">
+            <span>向下滾動・撥霧入山</span>
+            <span class="cue-line"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 第二幕至第四幕：龍鱗裝故事卷軸（鱗頁 03 — 12） -->
+      <div class="story-acts-wrapper" id="story-acts-container">
+        <!-- 由 app.js 動態渲染 -->
+      </div>
+
+      <!-- 真實山林災害與生態工法對照 -->
+      <section class="eco-section" aria-labelledby="eco-heading">
+        <div class="container">
+          <div class="section-heading">
+            <span class="heading-seal" aria-hidden="true">考據</span>
+            <div>
+              <p class="eyebrow">從奇幻敘事回到真實土地</p>
+              <h2 id="eco-heading">山脈傷痕與自然生態工法</h2>
+            </div>
+          </div>
+          <div class="eco-grid" id="eco-cases-grid">
+            <!-- 由 app.js 動態渲染 -->
+          </div>
+        </div>
+      </section>
+
+      <!-- 卷尾引導 -->
+      <section class="next-page-banner">
+        <div class="container next-banner-inner">
+          <div>
+            <p class="eyebrow">續卷・五脈人物誌</p>
+            <h3>走近故事中的五位山脈守護神</h3>
+          </div>
+          <button class="btn-primary" type="button" data-nav="characters">
+            <span>前往角色介紹</span>
+            <svg class="icon-inline" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M4 10h12m0 0l-4.5-4.5M16 10l-4.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+        </div>
+      </section>
+    </section>
+
+    <!-- ==================== 頁面二：角色介紹 ==================== -->
+    <section id="page-characters" class="page-view" aria-labelledby="characters-heading">
+      <div class="page-banner">
+        <div class="container page-banner-inner">
+          <div>
+            <p class="eyebrow">認識山脈守護神・五脈人物誌</p>
+            <h1 id="characters-heading">五大山脈擬人守護者</h1>
+            <p class="banner-desc">
+              依據臺灣五大山脈的地質年代、海拔高度、岩層結構與特有生態，轉化為五位性格鮮明的東方神話守護神。
+            </p>
+          </div>
+          <div class="banner-vertical-tag" aria-hidden="true">五脈聚靈</div>
+        </div>
+      </div>
+
+      <div class="container characters-workspace">
+        <!-- 五脈縮圖畫廊切換列 -->
+        <div class="char-gallery-nav" id="char-tabs" role="tablist" aria-label="選擇山脈守護神（可使用方向鍵切換）">
+          <!-- 由 app.js 動態渲染 -->
+        </div>
+
+        <!-- 角色全幅畫廊主展區 -->
+        <div class="char-stage" id="char-stage" role="tabpanel" aria-live="polite">
+          <!-- 由 app.js 動態渲染 -->
+        </div>
+
+        <!-- 五大山脈層峰海拔對照 -->
+        <div class="altitude-panel">
+          <div class="altitude-header">
+            <div>
+              <p class="eyebrow">地勢身量對照</p>
+              <h3>五大山脈最高海拔剪影</h3>
+            </div>
+            <span class="altitude-hint">點擊山峰切換守護神</span>
+          </div>
+          <div class="altitude-peaks" id="altitude-bars">
+            <!-- 由 app.js 動態渲染 -->
+          </div>
+        </div>
+      </div>
+
+      <section class="next-page-banner">
+        <div class="container next-banner-inner">
+          <div>
+            <p class="eyebrow">續卷・實體裝幀與文創</p>
+            <h3>欣賞《與脈》龍鱗裝卷軸與五脈衍生周邊</h3>
+          </div>
+          <button class="btn-primary" type="button" data-nav="works">
+            <span>前往作品展示</span>
+            <svg class="icon-inline" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M4 10h12m0 0l-4.5-4.5M16 10l-4.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+        </div>
+      </section>
+    </section>
+
+    <!-- ==================== 頁面三：作品展示 ==================== -->
+    <section id="page-works" class="page-view" aria-labelledby="works-heading">
+      <div class="page-banner">
+        <div class="container page-banner-inner">
+          <div>
+            <p class="eyebrow">五脈映像・實體裝幀與周邊規劃</p>
+            <h1 id="works-heading">作品展示</h1>
+            <p class="banner-desc">
+              以東方傳統「龍鱗裝」為核心載體，延伸設計五邊形壓克力護身符與角色書籤，建構完整的敘事與典藏系統。
+            </p>
+          </div>
+          <div class="banner-vertical-tag" aria-hidden="true">龍鱗典藏</div>
+        </div>
+      </div>
+
+      <!-- 區塊一：龍鱗裝卷軸互動展演 -->
+      <section class="works-section container">
+        <div class="section-heading">
+          <span class="heading-seal" aria-hidden="true">主冊</span>
+          <div>
+            <p class="eyebrow">實體傳統裝幀載體</p>
+            <h2>《與脈》龍鱗裝卷軸</h2>
+          </div>
+        </div>
+
+        <div class="scroll-showcase-card">
+          <div class="scroll-simulator-stage">
+            <div class="scroll-sim-header">
+              <div class="sim-action-group">
+                <button type="button" class="sim-play-btn" id="btn-scroll-play">
+                  <svg class="icon-inline" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                    <path d="M6.5 4.8a.8.8 0 0 1 1.22-.68l8.1 5.2a.8.8 0 0 1 0 1.36l-8.1 5.2a.8.8 0 0 1-1.22-.68V4.8z" />
+                  </svg>
+                  <span id="scroll-play-label">播放收合動畫</span>
+                </button>
+                <button type="button" class="sim-view-btn is-active" id="btn-scroll-3d" aria-pressed="true">
+                  立體俯視
+                </button>
+              </div>
+
+              <div class="sim-preset-group" role="group" aria-label="卷軸模式切換">
+                <button type="button" class="sim-preset-btn" data-spread="0">收合卷軸</button>
+                <button type="button" class="sim-preset-btn is-active" data-spread="100">完全展開</button>
+              </div>
+
+              <div class="sim-controls">
+                <label for="scroll-spread-slider" class="sim-state-label">
+                  展開度 <strong id="scroll-spread-value">100%</strong>
+                </label>
+                <input
+                  id="scroll-spread-slider"
+                  type="range"
+                  min="0"
+                  max="100"
+                  value="100"
+                  aria-label="調整龍鱗卷軸展開度"
+                />
+              </div>
+            </div>
+
+            <!-- 3D 立體龍鱗裝卷軸模型展台 -->
+            <div class="scroll-3d-stage" id="dragon-scroll-viewport">
+              <div class="scroll-3d-rig is-3d" id="scroll-3d-rig">
+                <!-- 左側實木卷軸＋金銅軸頭 -->
+                <div class="scroll-roller roller-left" aria-hidden="true">
+                  <span class="roller-cap cap-top"></span>
+                  <span class="roller-shaft"></span>
+                  <span class="roller-cap cap-bottom"></span>
+                </div>
+
+                <!-- 展開中的綾錦底卷與 12 片立體龍鱗頁 -->
+                <div class="scroll-backing-sheet" id="scroll-backing-sheet">
+                  <div class="scroll-silk-border border-top" aria-hidden="true"></div>
+                  <div class="scroll-inner-canvas">
+                    <div class="scroll-title-colophon" aria-hidden="true">
+                      <span class="colophon-seal">脈</span>
+                      <span class="colophon-text">與脈龍鱗卷</span>
+                    </div>
+                    <div class="scroll-scales-track" id="scroll-scales-track">
+                      <!-- 12 片錯落立體鱗頁由 app.js 動態生成 -->
+                    </div>
+                  </div>
+                  <div class="scroll-silk-border border-bottom" aria-hidden="true"></div>
+
+                  <!-- 收合時纏繞於卷軸中央的赭紅絲帶 -->
+                  <div class="scroll-tie-ribbon" id="scroll-tie-ribbon" aria-hidden="true">
+                    <span class="tie-knot"></span>
+                  </div>
+                </div>
+
+                <!-- 右側旋轉滾動實木卷軸＋金銅軸頭 -->
+                <div class="scroll-roller roller-right" id="scroll-roller-right" aria-hidden="true">
+                  <span class="roller-cap cap-top"></span>
+                  <span class="roller-shaft"></span>
+                  <span class="roller-cap cap-bottom"></span>
+                </div>
+              </div>
+              <div class="scroll-pedestal-shadow" id="scroll-pedestal-shadow" aria-hidden="true"></div>
+            </div>
+
+            <div class="sim-live-readout" id="sim-live-readout" aria-live="polite">
+              拖曳滑條可自由調整卷軸展開度，或點擊「收合卷軸 / 完全展開」快速切換；點擊任一鱗頁可跳轉至對應故事段落。
+            </div>
+          </div>
+
+          <div class="scroll-details-grid">
+            <div class="scroll-desc-box">
+              <h3>裝幀概念與閱讀體驗</h3>
+              <p id="scroll-description"></p>
+            </div>
+            <dl class="spec-list" id="scroll-specs">
+              <!-- 由 app.js 動態渲染 -->
+            </dl>
+          </div>
+        </div>
+
+        <!-- 色彩規劃色票展示 -->
+        <div class="palette-strip">
+          <div class="palette-title-col">
+            <p class="eyebrow">視覺色彩規劃</p>
+            <h3>東方古典山林色票</h3>
+            <p>放棄高飽和現代色彩，以低彩度沉穩色調傳遞山林、岩層與古卷質地。</p>
+          </div>
+          <div class="palette-swatches" id="palette-swatches">
+            <!-- 由 app.js 動態渲染 -->
+          </div>
+        </div>
+      </section>
+
+      <!-- 區塊二：衍生文創周邊 -->
+      <section class="works-section works-merch-bg">
+        <div class="container">
+          <div class="section-heading">
+            <span class="heading-seal" aria-hidden="true">周邊</span>
+            <div>
+              <p class="eyebrow">延伸陪伴意象</p>
+              <h2>衍生文創周邊設計</h2>
+            </div>
+          </div>
+
+          <div class="merch-block" id="merch-talisman"></div>
+          <div class="merch-block merch-block-reverse" id="merch-bookmark"></div>
+        </div>
+      </section>
+
+      <!-- 區塊三：專題製作團隊 -->
+      <section class="credits-section container">
+        <div class="credits-card">
+          <div class="credits-seal" aria-hidden="true">與脈</div>
+          <div class="credits-body">
+            <p class="eyebrow" id="credits-dept"></p>
+            <h3>創作團隊與指導資訊</h3>
+            <p class="credits-courses" id="credits-courses"></p>
+            <div class="credits-meta">
+              <div>
+                <span class="meta-label">指導老師</span>
+                <span class="meta-value" id="credits-advisor"></span>
+              </div>
+              <div>
+                <span class="meta-label">組員名單</span>
+                <span class="meta-value" id="credits-members"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-seal small" aria-hidden="true">脈</span>
+        <span>《與脈》整合設計專題 — 山守人，人守山</span>
+      </div>
+      <div class="footer-links">
+        <button type="button" data-nav="story">故事</button>
+        <button type="button" data-nav="characters">角色介紹</button>
+        <button type="button" data-nav="works">作品展示</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 故事頁右側極細 12 頁龍鱗進度脊線 -->
+  <nav class="story-progress-spine" id="story-progress-spine" aria-label="十二頁龍鱗故事進度導覽">
+    <span class="spine-rail" aria-hidden="true"></span>
+    <div class="spine-nodes" id="story-spine-nodes"></div>
+  </nav>
+
+  <!-- 故事頁右下角自動捲動與音效控制列 -->
+  <div class="autoscroll-dock is-visible" id="autoscroll-dock" role="region" aria-label="自動捲動與音效控制">
+    <button type="button" class="autoscroll-btn" id="btn-autoscroll" aria-pressed="false">
+      <svg class="autoscroll-icon icon-play" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+        <path d="M6.5 4.8a.8.8 0 0 1 1.22-.68l8.1 5.2a.8.8 0 0 1 0 1.36l-8.1 5.2a.8.8 0 0 1-1.22-.68V4.8z" />
+      </svg>
+      <svg class="autoscroll-icon icon-pause" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+        <rect x="5" y="4" width="3.5" height="12" rx="1" />
+        <rect x="11.5" y="4" width="3.5" height="12" rx="1" />
+      </svg>
+      <span id="autoscroll-label">自動捲動</span>
+    </button>
+    <span class="autoscroll-divider" aria-hidden="true"></span>
+    <button type="button" class="autoscroll-btn autoscroll-sfx-btn" id="btn-story-sfx" aria-pressed="true" aria-label="切換場景音效">
+      <svg class="autoscroll-icon icon-sfx-on" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3.5 7.5h3l4-3.2v11.4l-4-3.2h-3z" fill="currentColor" stroke="none" />
+        <path d="M13.5 7.2a4 4 0 0 1 0 5.6" />
+        <path d="M15.8 5a7 7 0 0 1 0 10" />
+      </svg>
+      <svg class="autoscroll-icon icon-sfx-off" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3.5 7.5h3l4-3.2v11.4l-4-3.2h-3z" fill="currentColor" stroke="none" />
+        <path d="M13.5 7.5l4 5m0-5l-4 5" />
+      </svg>
+      <span id="story-sfx-label">音效</span>
+    </button>
+    <span class="sfx-unlock-hint" id="sfx-unlock-hint" role="status" aria-live="polite">點一下畫面開啟音效</span>
+  </div>
+
+  <!-- 龍鱗卷軸懸停「光幕投影」橫屏場景預覽層 -->
+  <div class="scroll-holo-projector" id="scroll-holo-projector" aria-hidden="true">
+    <div class="holo-screen" id="holo-screen">
+      <div class="holo-media-feather">
+        <div class="holo-media" id="holo-media"></div>
+        <div class="holo-scanline" aria-hidden="true"></div>
+      </div>
+      <div class="holo-hint" aria-hidden="true">
+        <span class="holo-hint-dot"></span>
+        <span>點擊可穿梭</span>
+      </div>
+    </div>
+    <div class="holo-beam" id="holo-beam" aria-hidden="true"></div>
+    <div class="holo-emitter-glow" id="holo-emitter-glow" aria-hidden="true"></div>
+  </div>
+
+  <!-- 龍鱗卷軸點擊「入卷穿梭」過場層 -->
+  <div class="scroll-portal-overlay" id="scroll-portal-overlay" aria-hidden="true">
+    <div class="portal-veil" id="portal-veil"></div>
+    <div class="portal-leaf-clone" id="portal-leaf-clone"></div>
+    <div class="portal-cloud-canopy" id="portal-cloud-canopy" aria-hidden="true">
+      <div class="portal-cloud-seal" id="portal-cloud-seal"></div>
+    </div>
+    <img src="scene/scene-1/clouds-hd/cloud_natural_large_1.png" alt="" class="portal-cloud portal-cloud-tl" />
+    <img src="scene/scene-1/clouds-hd/cloud_natural_large_2.png" alt="" class="portal-cloud portal-cloud-tr" />
+    <img src="scene/scene-1/clouds-hd/cloud_natural_large_3.png" alt="" class="portal-cloud portal-cloud-bl" />
+    <img src="scene/scene-1/clouds-hd/cloud_natural_large_4.png" alt="" class="portal-cloud portal-cloud-br" />
+    <div class="portal-caption" id="portal-caption">
+      <span class="portal-caption-num" id="portal-caption-num">鱗頁 01</span>
+      <span class="portal-caption-line"></span>
+      <span class="portal-caption-title" id="portal-caption-title">蒼海隆脊・五脈初生</span>
+    </div>
+  </div>
+
+  <!-- 引入 GSAP, ScrollTrigger 與 Lenis 平滑慣性滾動 -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.2/dist/lenis.min.js"></script>
+  <script src="data.js"></script>
+  <script src="micro-slats-ink.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
